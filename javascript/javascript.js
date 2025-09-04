@@ -127,25 +127,36 @@ function mostrarUsuarios(filtro = "Todos los usuarios") {
     } else if (filtro === "Cliente") {
         filtrados = usuarios.filter(u => u.rol === "Cliente");
     }
-    let tabla = `<table class="table table-striped">
+
+    let tabla = `<table class="table table-striped align-middle">
         <thead>
             <tr>
                 <th>Nombre</th>
                 <th>Correo</th>
                 <th>Rol</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody>`;
+
     filtrados.forEach(usuario => {
         tabla += `<tr>
-            <td>${usuario.nombre}</td>
+            <td>${usuario.nombre} ${usuario.apellidos}</td>
             <td>${usuario.correo}</td>
             <td>${usuario.rol}</td>
+            <td>
+                <a href="4editarusuario.html?run=${encodeURIComponent(usuario.run)}" 
+                   class="btn btn-sm btn-outline-primary">
+                   Editar
+                </a>
+            </td>
         </tr>`;
     });
+
     tabla += `</tbody></table>`;
     contenedor.innerHTML = tabla;
 }
+
 
 document.addEventListener('DOMContentLoaded', function() {
     const select = document.querySelector('.form-select');
@@ -220,7 +231,7 @@ function mostrarProductos() {
             <td>${producto.categoria}</td>
             <td>${producto.imagen ? `<img src="${producto.imagen}" alt="Imagen" style="width:40px;height:40px;object-fit:cover;">` : ''}</td>
             <td>
-                <a href="5crearproducto.html?edit=${producto.codigo}" class="btn btn-sm btn-outline-primary">Editar</a>
+                <a href="5editarproducto.html?edit=${producto.codigo}" class="btn btn-sm btn-outline-primary">Editar</a>
             </td>
         </tr>`;
     });
