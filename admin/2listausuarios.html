@@ -25,10 +25,35 @@
     </nav>
     <div class="content">
         <header>
-            <h1>¡Bienvenido, Administrador!</h1>
+            <h1>Usuarios</h1>
         </header>
         <main>
-            <p>Selecciona una opción del menú para comenzar.</p>
+            <div class="usuarios-container container mt-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="mb-0">Usuarios</h2>
+                    <a class="btn btn-dark" href="4crearusuario.html">Nuevo usuario</a>
+                </div>
+                <div class="mb-3">
+                    <select class="form-select w-auto d-inline-block">
+                        <option>Todos los usuarios</option>
+                        <option>Administrador</option>
+                        <option>Vendedor</option>
+                        <option>Cliente</option>
+                    </select>
+                </div>
+                <div id="usuarios-lista" class="table-responsive">
+                    <!-- Aquí se mostrará la tabla de usuarios -->
+                </div>
+                <nav>
+                    <ul class="pagination justify-content-center mt-3 mb-0">
+                        <li class="page-item disabled"><a class="page-link" href="#">&laquo;</a></li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">&raquo;</a></li>
+                    </ul>
+                </nav>
+            </div>
         </main>
         <footer>
             <p>&copy; 2025 Pilitejegurumis</p>
