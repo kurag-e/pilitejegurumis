@@ -1,0 +1,88 @@
+{
+  "productos": [
+    {
+      "id": 1,
+      "nombre": "Amigurumi Hobi",
+      "precio": 10000,
+      "foto": "img/jhope.jpeg",
+      "descripcion": "Amigurumi Hobi tejido a mano"
+    },
+    {
+      "id": 2,
+      "nombre": "Amigurumi Kookie",
+      "precio": 12000,
+      "foto": "img/kookie.jpeg",
+      "descripcion": "Amigurumi Kookie tejido a mano"
+    },
+    {
+      "id": 3,
+      "nombre": "Amigurumi Koya",
+      "precio": 12000,
+      "foto": "img/rap monster.jpeg",
+      "descripcion": "Amigurumi Koya tejido a mano"
+    },
+    {
+      "id": 4,
+      "nombre": "Amigurumi Van",
+      "precio": 14000,
+      "foto": "img/coso.jpeg",
+      "descripcion": "Amigurumi Van tejido a mano"
+    },
+    {
+      "id": 5,
+      "nombre": "Amigurumi Jhope",
+      "precio": 10000,
+      "foto": "img/jhope.png",
+      "descripcion": "Amigurumi Jhope tejido a mano"
+    },
+    {
+      "id": 6,
+      "nombre": "Amigurumi RJ",
+      "precio": 12000,
+      "foto": "img/ovejita.jpeg",
+      "descripcion": "Amigurumi RJ tejido a mano"
+    },
+    {
+      "id": 7,
+      "nombre": "Amigurumi Chimmy",
+      "precio": 12000,
+      "foto": "img/perrito.jpeg",
+      "descripcion": "Amigurumi Chimmy tejido a mano"
+    },
+    {
+      "id": 8,
+      "nombre": "Amigurumi Suga",
+      "precio": 12000,
+      "foto": "img/suga.png",
+      "descripcion": "Amigurumi Suga tejido a mano"
+    },
+    {
+      "id": 9,
+      "nombre": "Amigurumi Tata",
+      "precio": 12000,
+      "foto": "img/tata.jpeg",
+      "descripcion": "Amigurumi Tata tejido a mano"
+    },
+    {
+      "id": 10,
+      "nombre": "Amigurumi Jimin",
+      "precio": 10000,
+      "foto": "img/amigurumi jimin chimy.png",
+      "descripcion": "Amigurumi Jimin tejido a mano"
+    },
+    {
+      "id": 11,
+      "nombre": "Amigurumi Jin",
+      "precio": 10000,
+      "foto": "img/amigurumi jin.png",
+      "descripcion": "Amigurumi Jin tejido a mano"
+    },
+    {
+      "id": 12,
+      "nombre": "Amigurumi Tae",
+      "precio": 10000,
+      "foto": "img/amigurumi tae tata.png",
+      "descripcion": "Amigurumi Tae tejido a mano"
+    }
+  ]
+}
