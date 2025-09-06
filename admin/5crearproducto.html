@@ -1,93 +1,105 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Crear Producto</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <link rel="stylesheet" href="../css/estilos.css">
-    <script src="../javascript/javascript.js"></script>
+  <meta charset="UTF-8" />
+  <title>Crear Producto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/estilos.css" />
 </head>
 <body>
-    <nav>
-        <div class="logo-nombre">
-            <img src="https://i.imgur.com/nYACKb4.jpeg" alt="Logo Pilitejegurumis">
-            <span>Pilitejegurumis</span>
-        </div>
-        <hr style="width: 80%; border: 1px solid #fff; margin-bottom: 20px;">
-        <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
-        <div class="nav-links show">
-            <a href="1home.html">Inicio</a>
-            <a href="2usuarios.html">Usuarios</a>
-            <a href="3listaproductos.html" class="active">Productos</a>
-        </div>
-    </nav>
-    <div class="content">
-        <header>
-            <h1>Productos</h1>
-        </header>
-        <main>
-            <div class="container mt-5 mb-5">
-                <h2 class="mb-4">Crear Producto</h2>
-                <form id="formCrearProducto">
-                    <div class="mb-3">
-                        <label for="codigo" class="form-label">Código producto</label>
-                        <input type="text" class="form-control" id="codigo" name="codigo" required minlength="3">
-                        <div class="invalid-feedback">Código requerido (mínimo 3 caracteres).</div>
-                    </div>
-                    <div class="mb-3">
-                        <label for="nombre" class="form-label">Nombre</label>
-                        <input type="text" class="form-control" id="nombre" name="nombre" required maxlength="100">
-                        <div class="invalid-feedback">Nombre requerido (máx 100 caracteres).</div>
-                    </div>
-                    <div class="mb-3">
-                        <label for="descripcion" class="form-label">Descripción</label>
-                        <textarea class="form-control" id="descripcion" name="descripcion" maxlength="500"></textarea>
-                        <div class="form-text">Opcional. Máx 500 caracteres.</div>
-                    </div>
-                    <div class="mb-3">
-                        <label for="precio" class="form-label">Precio</label>
-                        <input type="number" class="form-control" id="precio" name="precio" required min="0" step="0.01">
-                        <div class="invalid-feedback">Precio requerido (mínimo 0, puede ser decimal).</div>
-                    </div>
-                    <div class="mb-3">
-                        <label for="stock" class="form-label">Stock</label>
-                        <input type="number" class="form-control" id="stock" name="stock" required min="0" step="1">
-                        <div class="invalid-feedback">Stock requerido (mínimo 0, solo números enteros).</div>
-                    </div>
-                    <div class="mb-3">
-                        <label for="stockCritico" class="form-label">Stock Crítico</label>
-                        <input type="number" class="form-control" id="stockCritico" name="stockCritico" min="0" step="1">
-                        <div class="form-text">Opcional. Mostrar alerta si el stock es igual o inferior.</div>
-                    </div>
-                    <div class="mb-3">
-                        <label for="categoria" class="form-label">Categoría</label>
-                        <select class="form-select" id="categoria" name="categoria" required>
-                            <option value="">Seleccione categoría...</option>
-                            <option value="Tecnología">Tecnología</option>
-                            <option value="Hogar">Hogar</option>
-                            <option value="Ropa">Ropa</option>
-                            <option value="Alimentos">Alimentos</option>
-                            <!-- Agrega más categorías según tu sistema -->
-                        </select>
-                        <div class="invalid-feedback">Seleccione una categoría.</div>
-                    </div>
-                    <div class="mb-3">
-                        <label for="imagen" class="form-label">Imagen</label>
-                        <input type="file" class="form-control" id="imagen" name="imagen" accept="image/*">
-                        <div class="form-text">Opcional.</div>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Crear Producto</button>
-                    <button type="reset" class="btn btn-secondary ms-2">Limpiar</button>
-                    <a href="3listaproductos.html" class="btn btn-outline-dark ms-2">Volver</a>
-                </form>
-            </div>
-        </main>
-        <footer>
-            <p>&copy; 2025 Pilitejegurumis</p>
-        </footer>
+  <nav>
+    <div class="logo-nombre">
+      <img src="https://i.imgur.com/nYACKb4.jpeg" alt="Logo Pilitejegurumis" />
+      <span>Pilitejegurumis</span>
     </div>
+    <hr style="width: 80%; border: 1px solid #fff; margin-bottom: 20px;" />
+    <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+    <div class="nav-links show">
+      <a href="1home.html">Inicio</a>
+      <a href="2listausuarios.html">Usuarios</a>
+      <a class="active" href="3listaproductos.html">Productos</a>
+    </div>
+  </nav>
 
+  <div class="content">
+    <header class="container">
+      <h1 class="mt-4">Productos</h1>
+    </header>
+
+    <main>
+      <div class="container mt-5 mb-5">
+        <h2 class="mb-4">Crear Producto</h2>
+
+        <form id="formCrearProducto" novalidate>
+          <div class="mb-3">
+            <label for="codigo" class="form-label">Código producto</label>
+            <input type="text" class="form-control" id="codigo" name="codigo" required minlength="3" maxlength="20" />
+            <div class="invalid-feedback">Código requerido (mín 3, máx 20).</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" class="form-control" id="nombre" name="nombre" required maxlength="100" />
+            <div class="invalid-feedback">Nombre requerido (máx 100).</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="descripcion" class="form-label">Descripción</label>
+            <textarea class="form-control" id="descripcion" name="descripcion" maxlength="500"></textarea>
+            <div class="form-text">Opcional. Máx 500 caracteres.</div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label for="precio" class="form-label">Precio</label>
+              <input type="number" class="form-control" id="precio" name="precio" required min="0" step="0.01" />
+              <div class="invalid-feedback">Precio requerido (≥ 0, puede ser decimal).</div>
+            </div>
+            <div class="col-md-4">
+              <label for="stock" class="form-label">Stock</label>
+              <input type="number" class="form-control" id="stock" name="stock" required min="0" step="1" />
+              <div class="invalid-feedback">Stock requerido (≥ 0, entero).</div>
+            </div>
+            <div class="col-md-4">
+              <label for="stockCritico" class="form-label">Stock crítico</label>
+              <input type="number" class="form-control" id="stockCritico" name="stockCritico" min="0" step="1" />
+              <div class="form-text">Opcional. Alerta si stock ≤ stock crítico.</div>
+            </div>
+          </div>
+
+          <div class="mb-3 mt-3">
+            <label for="categoria" class="form-label">Categoría</label>
+            <select class="form-select" id="categoria" name="categoria" required>
+              <option value="">Seleccione categoría...</option>
+              <option>BT21</option>
+              <option>Idols</option>
+              <option>Otros</option>
+            </select>
+            <div class="invalid-feedback">Seleccione una categoría.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="imagen" class="form-label">Imagen</label>
+            <input type="file" class="form-control" id="imagen" name="imagen" accept="image/*" />
+            <div class="form-text">Opcional. Si la adjuntas, se guardará embebida (Data URL).</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Crear Producto</button>
+          <button type="reset" class="btn btn-secondary ms-2">Limpiar</button>
+          <a href="3listaproductos.html" class="btn btn-outline-dark ms-2">Volver</a>
+        </form>
+      </div>
+    </main>
+
+    <footer>
+      <p class="text-center mb-4">&copy; 2025 Pilitejegurumis</p>
+    </footer>
+  </div>
+
+  <!-- Scripts al final -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../javascript/javascript.js"></script>
+  <script src="../javascript/crearproducto.js"></script>
 </body>
 </html>
