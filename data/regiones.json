@@ -1,0 +1,18 @@
+{
+  "Arica y Parinacota": ["Arica", "Camarones", "Putre", "General Lagos"],
+  "Tarapacá": ["Iquique", "Alto Hospicio", "Pozo Almonte", "Pica"],
+  "Antofagasta": ["Antofagasta", "Mejillones", "Taltal", "Calama"],
+  "Atacama": ["Copiapó", "Caldera", "Vallenar", "Chañaral"],
+  "Coquimbo": ["La Serena", "Coquimbo", "Ovalle", "Vicuña"],
+  "Valparaíso": ["Valparaíso", "Viña del Mar", "Quilpué", "Villa Alemana"],
+  "Metropolitana de Santiago": ["Santiago", "Puente Alto", "Maipú", "Ñuñoa", "Providencia"],
+  "Libertador General Bernardo O'Higgins": ["Rancagua", "San Fernando", "Rengo", "Machalí"],
+  "Maule": ["Talca", "Curicó", "Linares", "Cauquenes"],
+  "Ñuble": ["Chillán", "Chillán Viejo", "San Carlos", "Bulnes"],
+  "Biobío": ["Concepción", "Talcahuano", "Coronel", "Los Ángeles"],
+  "La Araucanía": ["Temuco", "Padre Las Casas", "Villarrica", "Angol"],
+  "Los Ríos": ["Valdivia", "La Unión", "Río Bueno", "Panguipulli"],
+  "Los Lagos": ["Puerto Montt", "Puerto Varas", "Osorno", "Castro"],
+  "Aysén del General Carlos Ibáñez del Campo": ["Coyhaique", "Aysén", "Chile Chico", "Cochrane"],
+  "Magallanes y de la Antártica Chilena": ["Punta Arenas", "Puerto Natales", "Porvenir", "Cabo de Hornos"]
+}
