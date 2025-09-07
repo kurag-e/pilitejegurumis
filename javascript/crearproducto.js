@@ -25,7 +25,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function urlFromFile(file) {
-    // Devuelve una Promise con un DataURL (base64) del archivo (si existe)
     return new Promise((resolve) => {
       if (!file) return resolve("");
       const reader = new FileReader();
@@ -78,10 +77,10 @@ document.addEventListener("DOMContentLoaded", () => {
       stock,
       stockCritico: stockCritico === null ? undefined : stockCritico,
       categoria,
-      imagen // DataURL o "" si no hay
+      imagen // dataurl o "" si es q no hay
     };
 
-    // Guardar/actualizar en LocalStorage
+    // guardar/actualizar en localstorage
     const arr = JSON.parse(localStorage.getItem(KEY) || "[]");
     const idx = arr.findIndex(p => (p.codigo || "").toLowerCase() === codigo.toLowerCase());
     if (idx >= 0) arr[idx] = { ...arr[idx], ...nuevo };

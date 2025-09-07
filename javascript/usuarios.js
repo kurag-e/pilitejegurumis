@@ -1,10 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
   const CONT = document.getElementById("usuarios-lista");
   const KEY = "usuarios";
-  const KEY_DEL = "usuarios_deleted"; // RUNs (en MAYÚSCULA) ocultados
+  const KEY_DEL = "usuarios_deleted"; // runs en mayus ocultos
   const filtroTipo = document.getElementById("filtroTipo"); // opcional
 
-  // Soporta estar dentro o fuera de /admin/
+  // soporta estar dentro o fuera de admin
   const DATA_URL = location.pathname.includes("/admin/")
     ? "../data/usuarios.json"
     : "data/usuarios.json";
@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
     usuarios = fusionarPorRun(base, local, deletedSet);
     render(usuarios);
 
-    // Filtro por tipo (si existe)
+    // filtro por tipo si es q existe
     if (filtroTipo) {
       filtroTipo.addEventListener("change", () => {
         const tipo = filtroTipo.value || "";
@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // Delegación: botón Eliminar
+    // delegar a botón eliminar
     CONT.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-action='del']");
       if (!btn) return;
@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ------- Carga y merge -------
+  // carga y merge
   async function cargarDesdeJSON(url) {
     try {
       const r = await fetch(url);
@@ -89,7 +89,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ------- Render con Acciones -------
+function badgeColor(tipo) {
+  switch (tipo) {
+    case "Administrador": return "badge-admin";   // rojo
+    case "Vendedor": return "badge-vendedor";       // verde
+    case "Cliente": return "badge-cliente";        // azul
+    default: return "badge-secondary";             // gris
+  }
+}
+
+
+  // render con acciones
   function render(arr) {
     if (!arr || arr.length === 0) {
       CONT.innerHTML = `<p class="text-muted">No hay usuarios registrados.</p>`;
@@ -97,8 +107,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     let html = `
-      <table class="table table-dark table-striped align-middle">
-        <thead>
+      <table class="table table-light table-striped align-middle">
+        <thead class="table-light">
           <tr>
             <th>RUN</th>
             <th>Nombre</th>
@@ -120,7 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <td>${safe(run)}</td>
           <td>${safe(u.nombre)} ${safe(u.apellidos)}</td>
           <td>${safe(u.correo)}</td>
-          <td><span class="badge bg-secondary">${safe(u.tipoUsuario || "")}</span></td>
+          <td><span class="badge ${badgeColor(u.tipoUsuario)}">${safe(u.tipoUsuario || "")}</span></td>
           <td>${safe(u.region || "")}</td>
           <td>${safe(u.comuna || "")}</td>
           <td>${safe(u.direccion || "")}</td>
@@ -128,7 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ${
               run
                 ? `
-                  <a class="btn btn-sm btn-outline-light me-1"
+                  <a class="btn btn-sm btn-outline-primary me-1"
                      href="6editarusuario.html?run=${encodeURIComponent(run)}">
                     Editar
                   </a>
@@ -148,23 +158,23 @@ document.addEventListener("DOMContentLoaded", () => {
     CONT.innerHTML = html;
   }
 
-  // ------- Eliminar -------
+  // eliminar
   function eliminarUsuario(runUpper) {
     if (!runUpper) return;
     if (!confirm("¿Eliminar este usuario? Esta acción no se puede deshacer.")) return;
 
-    // 1) Quitar del LocalStorage
+    // quitar del localstorage
     const arrLocal = cargarDesdeLocal().filter(
       u => (u.run || "").toUpperCase() !== runUpper
     );
     localStorage.setItem(KEY, JSON.stringify(arrLocal));
 
-    // 2) Marcar como eliminado para ocultar los que provienen del JSON base
+    // marcar como eliminado para ocultar los que provienen del json base
     const deleted = cargarEliminados();
     deleted.add(runUpper);
     guardarEliminados(deleted);
 
-    // 3) Reconstruir lista (respeta filtroTipo si existe)
+    // reconstruir lista y refrescar manteniendo filtros si existen
     (async () => {
       const base = await cargarDesdeJSON(DATA_URL);
       const local = cargarDesdeLocal();
@@ -180,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
     })();
   }
 
-  // ------- safe helper -------
+  // safe helper
   function safe(v) {
     return (v ?? "").toString().replace(/[<>&"]/g, s => ({
       "<": "&lt;", ">": "&gt;", "&": "&amp;"

@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  // Precargar
+  // precargar
   iCodigo.value = prod.codigo || "";
   iNombre.value = prod.nombre || "";
   iDesc.value = prod.descripcion || "";
@@ -71,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ok = Boolean(ok);
     if (!ok) return;
 
-    // Actualizar en LocalStorage
+    // actualizar en localstorage
     const idx = arr.findIndex(p => (p.codigo || "").toLowerCase() === codigoParam.toLowerCase());
     if (idx >= 0) {
       arr[idx] = {

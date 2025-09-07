@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const CONT = document.getElementById("productos-lista");
   const KEY = "productos";
-  const KEY_DEL = "productos_deleted"; // códigos/ids ocultados
+  const KEY_DEL = "productos_deleted"; // códigos/ids ocultos
   const filtroCategoria = document.getElementById("filtroCategoria");
   const buscar = document.getElementById("buscarProducto");
 
@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     filtroCategoria?.addEventListener("change", aplicarFiltros);
     buscar?.addEventListener("input", aplicarFiltros);
 
-    // Delegación: botón Eliminar
+    // delegar a botón eliminar
     CONT.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-action='del']");
       if (!btn) return;
@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
     render(arr);
   }
 
-  // --------- Data helpers ----------
+  // data helpers
   async function cargarDesdeJSON(url) {
     try {
       const r = await fetch(url);
@@ -98,10 +98,10 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
-  // --------- UI helpers ----------
+  // ui helpers
   function llenarCategorias(arr) {
     if (!filtroCategoria) return;
-    // Reinicia dejando la opción "Todas"
+    // reinicia dejando opción todas
     filtroCategoria.innerHTML = `<option value="">Todas las categorías</option>`;
     const set = new Set(arr.map((p) => p.categoria).filter(Boolean));
     const opts = Array.from(set)
@@ -111,6 +111,16 @@ document.addEventListener("DOMContentLoaded", () => {
     filtroCategoria.insertAdjacentHTML("beforeend", opts);
   }
 
+  function badgeClaseCategoria(cat) {
+    switch ((cat || "").toLowerCase()) {
+      case "bt21":  return "badge-bt21";
+      case "idols": return "badge-idols";
+      case "otros": return "badge-otros";
+      default:      return "bg-secondary";
+    }
+  }
+
+
   function render(arr) {
     if (!CONT) return;
     if (!arr || arr.length === 0) {
@@ -119,8 +129,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     let html = `
-      <table class="table table-dark table-striped align-middle">
-        <thead>
+      <table class="table table-light table-striped align-middle">
+        <thead class="table-light">
           <tr>
             <th>Código</th>
             <th>Nombre</th>
@@ -151,7 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
             Number.isFinite(precio) ? precio.toLocaleString("es-CL") : "0"
           }</td>
           <td class="text-end">${Number.isFinite(stock) ? stock : 0}</td>
-          <td><span class="badge bg-secondary">${safe(p?.categoria || "")}</span></td>
+          <td><span class="badge ${badgeClaseCategoria(p?.categoria)}">${safe(p?.categoria || "")}</span></td>
           <td>
             ${
               img
@@ -163,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ${
               codigo
                 ? `
-                  <a class="btn btn-sm btn-outline-light me-1"
+                  <a class="btn btn-sm btn-outline-primary me-1"
                      href="7editarproducto.html?codigo=${encodeURIComponent(codigo)}">Editar</a>
                   <button type="button" class="btn btn-sm btn-outline-danger"
                           data-action="del" data-code="${encodeURIComponent(codigo)}">
@@ -185,16 +195,16 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!codigo) return;
     if (!confirm("¿Eliminar este producto? Esta acción no se puede deshacer.")) return;
 
-    // 1) Quitar del arreglo local
+    // quitar arreglo local
     const arrLocal = cargarDesdeLocal().filter((p) => (p.codigo || p.id) !== codigo);
     localStorage.setItem(KEY, JSON.stringify(arrLocal));
 
-    // 2) Marcar como eliminado para ocultar los del JSON base
+    // marcar como eliminado para ocultar los del json base
     const deleted = cargarEliminados();
     deleted.add(codigo);
     guardarEliminados(deleted);
 
-    // 3) Reconstruir y refrescar manteniendo filtros
+    // reconstruir y refrescar manteniendo filtros
     (async () => {
       const base = await cargarDesdeJSON(DATA_URL);
       const local = cargarDesdeLocal();

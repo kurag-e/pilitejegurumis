@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }catch{ return []; }
   }
 
-  // Regiones/Comunas
+  // regiones/comunas
   let MAP_RC = {};
   fetch("../data/regiones.json")
     .then(r => r.ok ? r.json() : ({}))

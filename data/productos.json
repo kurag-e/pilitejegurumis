@@ -2,61 +2,61 @@
   {
     "id": "bt21-tata-001",
     "codigo": "TATA001",
-    "nombre": "Amigurumi BT21 - Tata (20 cm)",
-    "descripcion": "Muñeco tejido a crochet inspirado en Tata, personaje de BT21. Tamaño mediano.",
-    "precio": 18990,
+    "nombre": "Amigurumi BT21 - Tata",
+    "descripcion": "Muñeco tejido a crochet inspirado en Tata, personaje de BT21.",
+    "precio": 12000,
     "stock": 8,
     "categoria": "BT21",
-    "imagen": "https://i.imgur.com/RSWZsPg.jpeg"
+    "imagen": "../img/tata.jpeg"
   },
   {
-    "id": "bt21-cooky-002",
-    "codigo": "COOKY002",
-    "nombre": "Amigurumi BT21 - Cooky (15 cm)",
-    "descripcion": "Cooky versión mini. Ideal para llavero o escritorio.",
-    "precio": 12990,
+    "id": "bt21-kookie-002",
+    "codigo": "KOOKIE002",
+    "nombre": "Amigurumi BT21 - Kookie",
+    "descripcion": "Hecho a mano con algodón suave, amigurumi de 8cm, ideal para regalar.",
+    "precio": 12000,
     "stock": 15,
     "categoria": "BT21",
-    "imagen": "https://i.imgur.com/YvJQZhb.jpeg"
+    "imagen": "../img/kookie.jpeg"
   },
   {
     "id": "bt21-mang-003",
     "codigo": "MANG003",
-    "nombre": "Amigurumi BT21 - Mang (25 cm)",
-    "descripcion": "Mang tejido en crochet de gran tamaño, suave y decorativo.",
-    "precio": 21990,
+    "nombre": "Amigurumi BT21 - Mang",
+    "descripcion": "Mang tejido a crochet, suave y decorativo.",
+    "precio": 10000,
     "stock": 5,
     "categoria": "BT21",
-    "imagen": "https://i.imgur.com/2Afb4iY.jpeg"
+    "imagen": "../img/jhopebt21.jpeg"
   },
   {
     "id": "idol-jimin-004",
     "codigo": "JIMIN004",
-    "nombre": "Amigurumi Idol - Jimin (20 cm)",
-    "descripcion": "Amigurumi estilo idol K-Pop, inspirado en Jimin de BTS.",
-    "precio": 24990,
+    "nombre": "Amigurumi Idol - Jimin",
+    "descripcion": "Amigurumi de idol de K-Pop, inspirado en Jimin de BTS.",
+    "precio": 12000,
     "stock": 4,
     "categoria": "Idols",
-    "imagen": "https://i.imgur.com/gq6qKFY.jpeg"
+    "imagen": "../img/jiminchimy.png"
   },
   {
     "id": "idol-jungkook-005",
     "codigo": "JK005",
-    "nombre": "Amigurumi Idol - Jungkook (20 cm)",
-    "descripcion": "Muñeco tejido de colección, ideal para fans de Jungkook.",
-    "precio": 24990,
+    "nombre": "Amigurumi Conejito Jungkook",
+    "descripcion": "Hecho a mano con algodón suave, amigurumi de 8cm, ideal para regalar.",
+    "precio": 10000,
     "stock": 6,
     "categoria": "Idols",
-    "imagen": "https://i.imgur.com/QaVErhL.jpeg"
+    "imagen": "../img/jkconejo.png"
   },
   {
     "id": "idol-v-006",
     "codigo": "V006",
-    "nombre": "Amigurumi Idol - V (Taehyung) (20 cm)",
+    "nombre": "Amigurumi Idol - V (Taehyung)",
     "descripcion": "Amigurumi inspirado en V (Taehyung), tejido a mano con detalle.",
-    "precio": 24990,
+    "precio": 10000,
     "stock": 7,
     "categoria": "Idols",
-    "imagen": "https://i.imgur.com/tH2Zp7M.jpeg"
+    "imagen": "../img/taetata.png"
   }
 ]

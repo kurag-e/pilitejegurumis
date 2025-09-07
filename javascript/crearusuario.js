@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const selRegion = document.getElementById("region");
   const selComuna = document.getElementById("comuna");
 
-  // ===== Utilidades de validación =====
+  // utilidades de validación
   const EMAIL_OK = ["duoc.cl", "profesor.duoc.cl", "gmail.com"];
 
   function emailOk(email) {
@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // ===== Regiones y Comunas =====
+  // regiones y comunas
   selComuna.disabled = true;
   selComuna.classList.add("disabled");
   selComuna.innerHTML = `<option value="">Seleccione comuna...</option>`;
@@ -76,7 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Cargar desde JSON (recomendado por tu entrega); si falla, usar fallback del JS
+  // cargar json, si falla usar fallback de js
   fetch("../data/regiones.json")
     .then(r => {
       if (!r.ok) throw new Error("No se pudo cargar regiones.json");
@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
     .then(mapRC => poblarRegiones(mapRC))
     .catch(() => poblarRegiones(FALLBACK_MAP));
 
-  // ===== Validación en tiempo real (opcional, mejora UX) =====
+  // validación en tiempo real
   const iRun = document.getElementById("run");
   const iNombre = document.getElementById("nombre");
   const iApellidos = document.getElementById("apellidos");
@@ -145,7 +145,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setInvalid(iDireccion, !(val && val.length <= 300), "Dirección requerida (máx 300).");
   });
 
-  // ===== Submit =====
+  // submit
   form.addEventListener("submit", (e) => {
     e.preventDefault();
 
@@ -159,7 +159,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const comuna = selComuna.value;
     const direccion = iDireccion.value.trim();
 
-    // Validaciones según pauta
     let ok = true;
 
     ok &= setInvalid(
@@ -179,12 +178,12 @@ document.addEventListener("DOMContentLoaded", () => {
     ok &= setInvalid(selComuna, !comuna, "Seleccione una comuna.");
     ok &= setInvalid(iDireccion, !(direccion && direccion.length <= 300), "Dirección requerida (máx 300).");
 
-    // ok es un número por el uso de &=; conviértelo a boolean
+
     ok = Boolean(ok);
 
     if (!ok) return;
 
-    // ===== Guardado simple (LocalStorage) para probar =====
+    // guardado simple de prueba
     const u = { run, nombre, apellidos, correo, fechaNacimiento, tipoUsuario, region, comuna, direccion };
     const KEY = "usuarios";
     const arr = JSON.parse(localStorage.getItem(KEY) || "[]");
@@ -192,7 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (idx >= 0) arr[idx] = u; else arr.push(u);
     localStorage.setItem(KEY, JSON.stringify(arr));
 
-    // Feedback
+    // feedback
     alert("Usuario guardado correctamente.");
     form.reset();
     selComuna.disabled = true;
