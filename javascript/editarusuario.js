@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  // Validaciones
+  // validaciones
   const EMAIL_OK = ["duoc.cl","profesor.duoc.cl","gmail.com"];
   function emailOk(email){
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return false;

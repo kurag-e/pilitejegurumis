@@ -1,25 +1,21 @@
 @import url('https://fonts.cdnfonts.com/css/playpen-sans');
 @import url('https://fonts.cdnfonts.com/css/spline-sans');
 
-/* ===== Layout base + fondo mosaico ===== */
 body{
   display:flex;
   min-height:100vh;
   margin:0;
   font-family:'Spline Sans',sans-serif;
 
-  /* Fondo tipo mosaico */
   background-image:url("../img/bt21fondo.jpg");
   background-repeat:repeat;
-  background-size:400px;         /* ajusta el tamaño del patrón */
+  background-size:400px; 
   background-position:top left;
 
-  /* Suavizar el fondo sin afectar el contenido */
   background-color:rgba(255,255,255,.7);
   background-blend-mode:lighten;
 }
 
-/* ===== Nav lateral ===== */
 nav{
   width:300px;
   min-width:220px;
@@ -53,7 +49,6 @@ nav a:hover{
   color:#ffffff;
 }
 
-/* ===== Área de contenido ===== */
 .content{
   flex:1;
   display:flex;
@@ -74,7 +69,6 @@ footer{
   text-shadow:2px 2px 4px rgba(221,147,255,.6);
 }
 
-/* ===== Logo ===== */
 .logo-nombre{
   display:flex;
   flex-direction:row;
@@ -97,7 +91,6 @@ footer{
   font-family:'Playpen Sans',sans-serif;
 }
 
-/* ===== Utilidades de UI reutilizables ===== */
 .titulo-principal{
   color:#947dad;
   text-shadow:2px 2px 4px rgba(221,147,255,.6);
@@ -128,15 +121,12 @@ footer{
   margin-top:clamp(24px,8vw,100px);
 }
 
-/* ===== Responsividad ===== */
-/* Tablet */
 @media (max-width: 900px){
   nav{ width:220px; padding:24px 0; }
   .content{ padding:24px; }
   .logo-nombre img{ width:44px; height:44px; }
 }
 
-/* Móvil */
 @media (max-width: 600px){
   body{ flex-direction:column; }
 
@@ -165,7 +155,6 @@ footer{
   }
   .nav-links.show{ display:flex; }
 
-  /* Muestra logo y hr también en móvil, pero compactos */
   nav > .logo-nombre,
   nav > hr{
     display:block !important;
@@ -187,7 +176,6 @@ footer{
   .hero-img{ margin-top:28px; }
 }
 
-/* Desktop: fuerza mostrar el menú cuando no es móvil */
 @media (min-width: 601px){
   .menu-toggle{ display:none; }
   .nav-links{
@@ -198,12 +186,10 @@ footer{
   }
 }
 
-/* Accesibilidad: reduce animaciones si el usuario lo prefiere */
 @media (prefers-reduced-motion: reduce){
   *{ transition:none !important; }
 }
 
-/* Paginación con subrayado */
 .pagination.pagination-underline .page-link{
   background: transparent;
   border: none;
@@ -227,7 +213,6 @@ footer{
 }
 
 
-/* Quita el fondo SOLO de la paginación */
 nav .pagination {
   background: transparent !important;
   box-shadow: none !important;
@@ -235,40 +220,39 @@ nav .pagination {
   padding: 0;
 }
 
-/* También el <ul> de la paginación */
 .pagination {
   background: transparent !important;
 }
 
 .badge-admin {
-  background-color: #e57373; /* rojo suave */
+  background-color: #e57373; 
   color: white;
 }
 .badge-vendedor {
-  background-color: #81c784; /* verde suave */
+  background-color: #81c784; 
   color: white;
 }
 .badge-cliente {
-  background-color: #64b5f6; /* azul suave */
+  background-color: #64b5f6; 
   color: white;
 }
 
-.badge-bt21  { background-color:#9bb8ff; color:#243b6b; }   /* azul pastel */
-.badge-idols { background-color:#b8e8c6; color:#1f4730; }   /* verde pastel */
-.badge-otros { background-color:#ffe6a7; color:#6b4e0f; }   /* amarillo pastel */
+.badge-bt21  { background-color:#9bb8ff; color:#243b6b; }   
+.badge-idols { background-color:#b8e8c6; color:#1f4730; }   
+.badge-otros { background-color:#ffe6a7; color:#6b4e0f; }   
 
 .btn-dotted {
-  border: 2px dotted #947dad;       /* borde punteado */
-  background-color: rgba(255, 255, 255, 0.6); /* fondo claro */
-  color: #947dad;                   /* texto morado */
+  border: 2px dotted #947dad;       
+  background-color: rgba(255, 255, 255, 0.6); 
+  color: #947dad;                   
   font-weight: bold;
-  border-radius: 8px;               /* esquinas redondeadas */
+  border-radius: 8px;               
   transition: all 0.3s ease;
 }
 
 .btn-dotted:hover {
-  background-color: #947dad;        /* al pasar mouse: morado */
-  color: #fff;                      /* texto blanco */
+  background-color: #947dad;        
+  color: #fff;                     
 }
 
 

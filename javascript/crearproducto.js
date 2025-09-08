@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const categoria = iCat.value;
     const file = iImg.files?.[0] || null;
 
-    // Validaciones
+    // validaciones
     let ok = true;
     ok &= setInvalid(iCodigo, !(codigo && codigo.length >= 3 && codigo.length <= 20), "Código requerido (mín 3, máx 20).");
     ok &= setInvalid(iNombre, !(nombre && nombre.length <= 100), "Nombre requerido (máx 100).");
