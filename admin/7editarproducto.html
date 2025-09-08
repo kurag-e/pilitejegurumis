@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Editar Producto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/estilosadmin.css"/>
+</head>
+<body>
+  <nav>
+    <div class="logo-nombre">
+      <img src="../img/icon.png" alt="Logo Pilitejegurumis" />
+      <span>Pilitejegurumis</span>
+    </div>
+    <hr style="width: 80%; border: 1px solid #fff; margin-bottom: 20px;" />
+    <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+    <div class="nav-links show">
+      <a href="1home.html">Inicio</a>
+      <a href="2listausuarios.html">Usuarios</a>
+      <a href="3listaproductos.html" class="active">Productos</a>
+    </div>
+  </nav>
+
+  <div class="content">
+    <header class="container">
+      <div class="row">
+        <div class="col-12">
+          <h1 class="titulo-principal mt-4">Productos</h1>
+        </div>
+      </div>
+    </header>
+
+    <main class="container my-4">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-10 col-xl-9">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+                <h2 class="subtitulo mb-0">Editar Producto</h2>
+                <a class="btn btn-secundario" href="3listaproductos.html">Volver</a>
+              </div>
+
+              <form id="formEditarProducto" novalidate>
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <label for="codigo" class="form-label">Código producto</label>
+                    <input id="codigo" class="form-control" readonly />
+                    <div class="form-text">Código bloqueado (clave del producto).</div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label for="nombre" class="form-label">Nombre</label>
+                    <input id="nombre" class="form-control" required maxlength="100"/>
+                    <div class="invalid-feedback">Nombre requerido (máx 100).</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="descripcion" class="form-label">Descripción</label>
+                    <textarea id="descripcion" class="form-control" maxlength="500" rows="3"></textarea>
+                    <div class="form-text">Opcional. Máx 500 caracteres.</div>
+                  </div>
+
+                  <div class="col-12 col-md-4">
+                    <label for="precio" class="form-label">Precio</label>
+                    <input id="precio" type="number" min="0" step="0.01" class="form-control" required/>
+                    <div class="invalid-feedback">Precio (≥ 0).</div>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <label for="stock" class="form-label">Stock</label>
+                    <input id="stock" type="number" min="0" step="1" class="form-control" required/>
+                    <div class="invalid-feedback">Stock entero (≥ 0).</div>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <label for="stockCritico" class="form-label">Stock crítico</label>
+                    <input id="stockCritico" type="number" min="0" step="1" class="form-control"/>
+                    <div class="form-text">Opcional. Alerta si stock ≤ crítico.</div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label for="categoria" class="form-label">Categoría</label>
+                    <select id="categoria" class="form-select" required>
+                      <option value="">Seleccione…</option>
+                      <option>BT21</option>
+                      <option>Idols</option>
+                      <option>Otros</option>
+                    </select>
+                    <div class="invalid-feedback">Seleccione una categoría.</div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label for="imagen" class="form-label">Imagen (URL)</label>
+                    <input id="imagen" class="form-control" placeholder="https://… (opcional)"/>
+                    <div class="form-text">Si la dejas vacía, se mantiene la existente.</div>
+                    <div class="mt-3">
+                      <img id="previewImg" alt="Vista previa" class="img-fluid rounded d-none" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                  <button class="btn btn-principal" type="submit">Guardar cambios</button>
+                  <a class="btn btn-outline-dark" href="3listaproductos.html">Volver</a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p class="text-center mb-4">&copy; 2025 Pilitejegurumis</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="../javascript/javascript.js" defer></script>
+  <script src="../javascript/editarproducto.js" defer></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlInput = document.getElementById('imagen');
+      const preview = document.getElementById('previewImg');
+      if (!urlInput || !preview) return;
+
+      const show = (src) => {
+        if (!src) { preview.classList.add('d-none'); preview.removeAttribute('src'); return; }
+        preview.src = src; preview.classList.remove('d-none');
+      };
+
+      if (urlInput.value) show(urlInput.value);
+
+      urlInput.addEventListener('input', () => {
+        try {
+          const v = urlInput.value.trim();
+          if (!v) return show('');
+          if (/^https?:\/\/.+\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(v) || /^https?:\/\/.+$/i.test(v)) {
+            show(v);
+          } else {
+            show(''); 
+          }
+        } catch { show(''); }
+      });
+    });
+  </script>
+</body>
+</html>

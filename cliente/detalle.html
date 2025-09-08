@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Detalle de Producto - Pili Teje Amigurumis</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/estiloscliente.css" />
+</head>
+<body>
+<div class="container">
+
+  <nav class="navbar navbar-expand-sm mt-3" style="border-radius:10px; background-color:rgb(225, 200, 253);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold text-white d-flex align-items-center" href="home.html">
+        <img src="../img/icon.png" alt="Logo" style="width:35px;height:35px;margin-right:8px;border-radius:50%;">
+        Pili Teje
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menucollapse">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menucollapse">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="productos.html">Productos</a></li>
+          <li class="nav-item"><a class="nav-link" href="blogs.html">Blogs</a></li>
+          <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+          <li class="nav-item"><a class="nav-link" href="registro.html">Registro</a></li>
+          <li class="nav-item"><a class="nav-link" href="iniciosesion.html">Iniciar Sesión</a></li>
+        </ul>
+
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link text-white position-relative" href="carrito.html">
+              <img src="../img/ecommerce.png" style="width:22px;height:22px;vertical-align:-3px;filter:brightness(0) invert(1)" alt="Carrito">
+              <span class="ms-1">Carrito</span>
+              <span id="cartCount" class="badge ms-1" style="display:none;">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="my-5">
+    <div id="detalle" class="row g-4 align-items-center">
+      <div class="col-12 text-center text-muted">Cargando producto…</div>
+    </div>
+    <div class="mt-3">
+      <a href="productos.html" class="btn btn-dotted">← Volver a productos</a>
+    </div>
+  </main>
+
+  <footer class="text-center mb-3">
+    <p>© 2025 Pili Teje Amigurumis</p>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="../javascript/cart.js" defer></script>
+<script src="../javascript/detalle.js" defer></script>
+</body>
+</html>
