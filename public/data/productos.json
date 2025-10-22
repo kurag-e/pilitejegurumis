@@ -1,0 +1,128 @@
+[
+  {
+    "id": "1",
+    "codigo": "HOBI001",
+    "nombre": "Amigurumi Hobi",
+    "descripcion": "Amigurumi de Hobi tejido a mano.",
+    "precio": 10000,
+    "stock": 8,
+    "categoria": "BT21",
+    "imagen": "../img/jhopebt21.jpeg"
+  },
+  {
+    "id": "2",
+    "codigo": "KOOKIE002",
+    "nombre": "Amigurumi Kookie",
+    "descripcion": "Hecho a mano con algodón suave.",
+    "precio": 12000,
+    "stock": 15,
+    "categoria": "BT21",
+    "imagen": "../img/kookie.jpeg"
+  },
+  {
+    "id": "3",
+    "codigo": "KOYA003",
+    "nombre": "Amigurumi Koya",
+    "descripcion": "Koya tejido a crochet, suave y decorativo.",
+    "precio": 12000,
+    "stock": 5,
+    "categoria": "BT21",
+    "imagen": "../img/rapmonster.jpeg"
+  },
+  {
+    "id": "4",
+    "codigo": "VAN004",
+    "nombre": "Amigurumi Van",
+    "descripcion": "Amigurumi de Van tejido a mano.",
+    "precio": 14000,
+    "stock": 4,
+    "categoria": "BT21",
+    "imagen": "../img/coso.jpeg"
+  },
+  {
+    "id": "5",
+    "codigo": "JHOPE005",
+    "nombre": "Amigurumi Jhope",
+    "descripcion": "Hecho a mano con algodón suave.",
+    "precio": 10000,
+    "stock": 6,
+    "categoria": "Idols",
+    "imagen": "../img/jhope.png"
+  },
+  {
+    "id": "6",
+    "codigo": "RJ006",
+    "nombre": "Amigurumi RJ",
+    "descripcion": "Amigurumi de RJ tejido a mano.",
+    "precio": 12000,
+    "stock": 7,
+    "categoria": "BT21",
+    "imagen": "../img/ovejita.jpeg"
+  },
+  
+  {
+    "id": "7",
+    "codigo": "CHIMMY007",
+    "nombre": "Amigurumi Chimmy",
+    "descripcion": "Muñeco tejido a crochet inspirado en Chimmy de BT21.",
+    "precio": 12000,
+    "stock": 8,
+    "categoria": "BT21",
+    "imagen": "../img/perrito.jpeg"
+  },
+  
+  {
+    "id": "8",
+    "codigo": "SUGA008",
+    "nombre": "Amigurumi Suga",
+    "descripcion": "Muñeco tejido a crochet inspirado en el idol Suga, miembro de BTS.",
+    "precio": 12000,
+    "stock": 8,
+    "categoria": "Idols",
+    "imagen": "../img/suga.png"
+  },
+  
+  {
+    "id": "9",
+    "codigo": "TATA009",
+    "nombre": "Amigurumi Tata",
+    "descripcion": "Muñeco tejido a crochet inspirado en Tata de BT21.",
+    "precio": 12000,
+    "stock": 8,
+    "categoria": "BT21",
+    "imagen": "../img/tata.jpeg"
+  },
+  
+  {
+    "id": "10",
+    "codigo": "JIMIN010",
+    "nombre": "Amigurumi Jimin",
+    "descripcion": "Muñeco tejido a crochet inspirado en el idol Jimin, miembro de BTS.",
+    "precio": 10000,
+    "stock": 8,
+    "categoria": "BT21",
+    "imagen": "../img/jiminchimy.png"
+  },
+  
+  {
+    "id": "11",
+    "codigo": "JIN011",
+    "nombre": "Amigurumi Jin",
+    "descripcion": "Muñeco tejido a crochet inspirado en Jin.",
+    "precio": 10000,
+    "stock": 8,
+    "categoria": "Idols",
+    "imagen": "../img/jin.png"
+  },
+  
+  {
+    "id": "12",
+    "codigo": "TAE012",
+    "nombre": "Amigurumi Tae",
+    "descripcion": "Muñeco tejido a crochet inspirado en el idol V (Taehyung), miembro de BTS.",
+    "precio": 10000,
+    "stock": 8,
+    "categoria": "Idols",
+    "imagen": "../img/taetata.png"
+  }
+]
