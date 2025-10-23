@@ -21,7 +21,7 @@ A lo largo del desarrollo de esta aplicación web hemos utilizado distintos prog
 # Instrucciones de instalación(BACKEND):
 1.Entrar al repositorio desde la URL:
 https://github.com/kurag-e/pilitejegurumis.git
-2.Descargar el proyecto llamado "pilitejebackend" desde la branch backendnis, en el boton verde <> code pone download zip, luego se descomprime
+2.Descargar el proyecto llamado "pilitejebackend" desde la branch backendnis o directo desde el branch main, en el boton verde <> code pone download zip, luego se descomprime
 # Instrucciones de instalación(FRONTEND)
 1. ir a branch balereact y en el boton verde <> code pone download zip, luego se descomprime (debe tener instalado nodejs v18 o superior (npm))
 # Instrucciones de ejecución (BACKEND)
