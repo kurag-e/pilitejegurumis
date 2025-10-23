@@ -60,7 +60,7 @@ export default function Login() {
       const status = err?.response?.status;
       if (status === 401) {
         setServerError("Credenciales incorrectas. Verifica tu correo y contraseña.");
-        // marcamos ambos como inválidos para feedback visual
+        // marcamos ambos como invalidos para feedback visual
         setErrores({ email: " ", password: " " });
         setTouched("email");
         setTouched("password");
@@ -133,4 +133,5 @@ export default function Login() {
       </div>
     </div>
   );
+
 }

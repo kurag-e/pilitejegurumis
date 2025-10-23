@@ -10,6 +10,8 @@ import ListaProductos from "./pages/Productos/ListaProductos";
 import CrearProducto from "./pages/Productos/CrearProducto";
 import EditarProducto from "./pages/Productos/EditarProducto";
 import { getSession } from "./services/api";
+console.log(import.meta.env.VITE_API_BASE_URL);
+
 
 function PrivateRoute({ children }) {
   const session = getSession();
@@ -36,10 +38,15 @@ export default function App() {
         <Route path="usuarios" element={<ListaUsuarios />} />
         <Route path="usuarios/nuevo" element={<CrearUsuario />} />
         <Route path="usuarios/:id" element={<EditarUsuario />} />
-        <Route path="productos" element={<ListaProductos />} />
-        <Route path="productos/nuevo" element={<CrearProducto />} />
-        <Route path="productos/:codigo" element={<EditarProducto />} />
-      </Route>
+                  {/* productos */}
+          <Route path="/productos" >
+            <Route index element={<ListaProductos />} />
+            {/* ruta especifica para crear asi evito errores */}
+            <Route path="nuevo" element={<CrearProducto />} />
+            {/* lo mismo para k no se vea en blanco despues lloro */}
+            <Route path=":id" element={<EditarProducto />} />
+          </Route>
+          </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
@@ -59,3 +66,4 @@ function Layout() {
     </div>
   );
 }
+

@@ -1,142 +1,132 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createUsuario, getRegiones } from "../../services/api";
 import { useNavigate } from "react-router-dom";
 
-// utilidades
 // dominios permitidos
 const EMAIL_OK = ["duoc.cl", "profesor.duoc.cl", "gmail.com"];
-function emailOk(email = "") {
-  const v = email.trim();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return false;
-  const d = v.split("@")[1].toLowerCase();
-  return EMAIL_OK.some((x) => d.endsWith(x));
-}
-// calculo de dv run
-function validarRUN(run = "") {
-  const clean = run.toUpperCase().replace(/[^0-9K]/g, "");
-  if (clean.length < 7 || clean.length > 9) return false;
-  const cuerpo = clean.slice(0, -1);
-  const dv = clean.slice(-1);
-  let suma = 0,
-    mul = 2;
-  for (let i = cuerpo.length - 1; i >= 0; i--) {
-    suma += parseInt(cuerpo[i], 10) * mul;
-    mul = mul === 7 ? 2 : mul + 1;
-  }
-  const res = 11 - (suma % 11);
-  const dvCalc = res === 11 ? "0" : res === 10 ? "K" : String(res);
-  return dv === dvCalc;
+const emailOk = (v = "") => {
+  const x = v.trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)) return false;
+  const d = x.split("@")[1].toLowerCase();
+  return EMAIL_OK.some((dom) => d.endsWith(dom));
+};
+
+function hoyISO() {
+  const d = new Date();
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${mm}-${dd}`;
 }
 
 export default function CrearUsuario() {
+  const navigate = useNavigate();
+
   const [form, setForm] = useState({
-    run: "",
     nombre: "",
-    apellidos: "",
-    correo: "",
-    fechaNacimiento: "",
-    tipoUsuario: "",
+    email: "",
+    pass: "",
+    rol: "",
+    estado: "ACTIVO",
+    fechaCreacion: hoyISO(),
     region: "",
     comuna: "",
     direccion: "",
   });
-  const [regiones, setRegiones] = useState({});
-  const [errores, setErrores] = useState({});
-  const [tocado, setTocado] = useState({});
-  const [submitted, setSubmitted] = useState(false);
-  const navigate = useNavigate();
 
-  // refs para enfocar el primer invalid (ux)
-  const refs = {
-    run: useRef(null),
-    nombre: useRef(null),
-    apellidos: useRef(null),
-    correo: useRef(null),
-    tipoUsuario: useRef(null),
-    region: useRef(null),
-    comuna: useRef(null),
-    direccion: useRef(null),
-  };
+  const [tocado, setTocado] = useState({});
+  const [errores, setErrores] = useState({});
+  const [submitted, setSubmitted] = useState(false);
+
+  // regiones/comunas
+  const [regiones, setRegiones] = useState([]);
+  const [cargandoReg, setCargandoReg] = useState(true);
 
   useEffect(() => {
     (async () => {
-      const map = await getRegiones(); // regiones + comunas
-      setRegiones(map || {});
+      try {
+        setCargandoReg(true);
+        const data = await getRegiones(); // devuelve [{region, comunas[]}]
+        setRegiones(Array.isArray(data) ? data : []);
+      } catch (e) {
+        console.error("Error cargando regiones:", e);
+        setRegiones([]);
+      } finally {
+        setCargandoReg(false);
+      }
     })();
   }, []);
 
-  const comunas = useMemo(() => {
-    return form.region && regiones[form.region] ? [...regiones[form.region]] : [];
-  }, [form.region, regiones]);
+  const regionSel = useMemo(
+    () => regiones.find((r) => (r.region || "") === (form.region || "")) || null,
+    [regiones, form.region]
+  );
+  const comunasOpts = regionSel?.comunas ?? [];
 
-  // helpers
   const set = (k, v) => {
     setForm((s) => ({ ...s, [k]: v }));
     setTocado((t) => ({ ...t, [k]: true }));
   };
 
-  // validaciones
-  function validarTodos() {
-    const f = {
-      ...form,
-      run: form.run.trim().toUpperCase().replace(/[.\-]/g, ""),
-      nombre: form.nombre.trim(),
-      apellidos: form.apellidos.trim(),
-      correo: form.correo.trim(),
-      direccion: form.direccion.trim(),
-      tipoUsuario: (form.tipoUsuario || "").trim(),
-      region: (form.region || "").trim(),
-      comuna: (form.comuna || "").trim(),
-    };
+  const validar = () => {
     const e = {};
-    if (!(f.run && /^[0-9]{7,8}[K0-9]{1}$/.test(f.run) && validarRUN(f.run)))
-      e.run = "RUN inválido o requerido.";
-    if (!(f.nombre && f.nombre.length <= 50))
-      e.nombre = "Nombre requerido (máx 50 caracteres).";
-    if (!(f.apellidos && f.apellidos.length <= 100))
-      e.apellidos = "Apellidos requeridos (máx 100).";
-    if (!(f.correo && f.correo.length <= 100 && emailOk(f.correo)))
-      e.correo =
-        "Correo inválido o no permitido (duoc.cl, profesor.duoc.cl o gmail.com).";
-    if (!f.tipoUsuario) e.tipoUsuario = "Seleccione el tipo de usuario.";
-    if (!f.region) e.region = "Seleccione una región.";
-    if (!f.comuna) e.comuna = "Seleccione una comuna.";
-    if (!(f.direccion && f.direccion.length <= 300))
-      e.direccion = "Dirección requerida (máx 300).";
+    if (!form.nombre || form.nombre.trim().length > 50)
+      e.nombre = "Nombre requerido (máx 50).";
+    if (!form.email || !emailOk(form.email) || form.email.length > 100)
+      e.email = "Correo inválido o no permitido.";
+    if (!form.pass || form.pass.length < 4)
+      e.pass = "Contraseña requerida (mín 4).";
+    if (!form.rol) e.rol = "Seleccione rol.";
+    if (!form.estado) e.estado = "Seleccione estado.";
+
+    if (!form.region) e.region = "Seleccione una región.";
+    if (!form.comuna) e.comuna = "Seleccione una comuna.";
+    if (!form.direccion || form.direccion.trim().length < 3)
+      e.direccion = "Ingrese dirección (mín 3).";
+
     setErrores(e);
     return e;
-  }
+  };
 
-  const invalid = (k) => ((submitted || tocado[k]) && errores[k] ? "is-invalid" : "");
-
-  function focusPrimerInvalido(eObj) {
-    const orden = [
-      "run",
-      "nombre",
-      "apellidos",
-      "correo",
-      "tipoUsuario",
-      "region",
-      "comuna",
-      "direccion",
-    ];
-    const target = orden.find((k) => eObj[k]);
-    if (target && refs[target]?.current) {
-      refs[target].current.focus();
-      refs[target].current.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  }
+  const invalid = (k) =>
+    (submitted || tocado[k]) && errores[k] ? "is-invalid" : "";
 
   const onSubmit = async (ev) => {
     ev.preventDefault();
     setSubmitted(true);
-    const e = validarTodos();
-    if (Object.keys(e).length) {
-      focusPrimerInvalido(e);
-      return;
-    }
-    await createUsuario({ id: form.run.trim(), ...form });
+    const e = validar();
+    if (Object.keys(e).length) return;
+
+    const payload = {
+      nombre: form.nombre.trim(),
+      email: form.email.trim(),
+      pass: form.pass,
+      rol: form.rol.toUpperCase(),
+      estado: form.estado.toUpperCase(),
+      fechaCreacion: form.fechaCreacion,
+      region: form.region,
+      comuna: form.comuna,
+      direccion: form.direccion,
+    };
+
+    await createUsuario(payload);
     navigate("/usuarios");
+  };
+
+  const limpiar = () => {
+    setForm({
+      nombre: "",
+      email: "",
+      pass: "",
+      rol: "",
+      estado: "ACTIVO",
+      fechaCreacion: hoyISO(),
+      region: "",
+      comuna: "",
+      direccion: "",
+    });
+    setErrores({});
+    setTocado({});
+    setSubmitted(false);
   };
 
   return (
@@ -147,31 +137,11 @@ export default function CrearUsuario() {
         <form onSubmit={onSubmit} noValidate>
           <div className="row g-3">
             <div className="col-md-6">
-              <label className="form-label">RUN</label>
-              <input
-                ref={refs.run}
-                className={`form-control ${invalid("run")}`}
-                value={form.run}
-                onChange={(e) =>
-                  set("run", e.target.value.replace(/[.\-]/g, "").toUpperCase())
-                }
-                onBlur={validarTodos}
-                placeholder="19011022K"
-              />
-              <div className="form-text">Sin puntos ni guion.</div>
-              {(submitted || tocado.run) && errores.run && (
-                <div className="invalid-feedback">{errores.run}</div>
-              )}
-            </div>
-
-            <div className="col-md-6">
               <label className="form-label">Nombre</label>
               <input
-                ref={refs.nombre}
                 className={`form-control ${invalid("nombre")}`}
                 value={form.nombre}
                 onChange={(e) => set("nombre", e.target.value)}
-                onBlur={validarTodos}
                 maxLength={50}
               />
               {(submitted || tocado.nombre) && errores.nombre && (
@@ -179,132 +149,137 @@ export default function CrearUsuario() {
               )}
             </div>
 
-            <div className="col-12">
-              <label className="form-label">Apellidos</label>
-              <input
-                ref={refs.apellidos}
-                className={`form-control ${invalid("apellidos")}`}
-                value={form.apellidos}
-                onChange={(e) => set("apellidos", e.target.value)}
-                onBlur={validarTodos}
-                maxLength={100}
-              />
-              {(submitted || tocado.apellidos) && errores.apellidos && (
-                <div className="invalid-feedback">{errores.apellidos}</div>
-              )}
-            </div>
-
             <div className="col-md-6">
               <label className="form-label">Correo</label>
               <input
-                ref={refs.correo}
-                className={`form-control ${invalid("correo")}`}
-                value={form.correo}
-                onChange={(e) => set("correo", e.target.value)}
-                onBlur={validarTodos}
+                className={`form-control ${invalid("email")}`}
+                value={form.email}
+                onChange={(e) => set("email", e.target.value)}
                 placeholder="usuario@duoc.cl"
+                maxLength={100}
               />
               <div className="form-text">
                 Solo @duoc.cl, @profesor.duoc.cl, o @gmail.com
               </div>
-              {(submitted || tocado.correo) && errores.correo && (
-                <div className="invalid-feedback">{errores.correo}</div>
+              {(submitted || tocado.email) && errores.email && (
+                <div className="invalid-feedback">{errores.email}</div>
               )}
             </div>
 
             <div className="col-md-6">
-              <label className="form-label">Fecha Nacimiento</label>
+              <label className="form-label">Contraseña</label>
               <input
-                type="date"
-                className="form-control"
-                value={form.fechaNacimiento}
-                onChange={(e) => set("fechaNacimiento", e.target.value)}
+                type="password"
+                className={`form-control ${invalid("pass")}`}
+                value={form.pass}
+                onChange={(e) => set("pass", e.target.value)}
               />
+              {(submitted || tocado.pass) && errores.pass && (
+                <div className="invalid-feedback">{errores.pass}</div>
+              )}
             </div>
 
             <div className="col-md-6">
-              <label className="form-label">Tipo de Usuario</label>
+              <label className="form-label">Rol</label>
               <select
-                ref={refs.tipoUsuario}
-                className={`form-select ${invalid("tipoUsuario")}`}
-                value={form.tipoUsuario}
-                onChange={(e) => set("tipoUsuario", e.target.value)}
-                onBlur={validarTodos}
+                className={`form-select ${invalid("rol")}`}
+                value={form.rol}
+                onChange={(e) => set("rol", e.target.value)}
               >
                 <option value="">Seleccione…</option>
-                <option>Administrador</option>
-                <option>Vendedor</option>
-                <option>Cliente</option>
+                <option value="ADMIN">Administrador</option>
+                <option value="VENDEDOR">Vendedor</option>
+                <option value="CLIENTE">Cliente</option>
               </select>
-              {(submitted || tocado.tipoUsuario) && errores.tipoUsuario && (
-                <div className="invalid-feedback">{errores.tipoUsuario}</div>
+              {(submitted || tocado.rol) && errores.rol && (
+                <div className="invalid-feedback">{errores.rol}</div>
               )}
             </div>
 
-            <div className="col-md-6">
+            {/* Región / Comuna / Dirección */}
+            <div className="col-md-4">
               <label className="form-label">Región</label>
               <select
-                ref={refs.region}
                 className={`form-select ${invalid("region")}`}
                 value={form.region}
                 onChange={(e) => {
                   set("region", e.target.value);
                   set("comuna", "");
                 }}
-                onBlur={validarTodos}
+                disabled={cargandoReg}
               >
-                <option value="">Seleccione región…</option>
-                {Object.keys(regiones)
-                  .sort((a, b) => a.localeCompare(b, "es"))
-                  .map((r) => (
-                    <option key={r} value={r}>
-                      {r}
-                    </option>
-                  ))}
+                <option value="">
+                  {cargandoReg ? "Cargando..." : "Seleccione región..."}
+                </option>
+                {regiones.map((r) => (
+                  <option key={r.region} value={r.region}>
+                    {r.region}
+                  </option>
+                ))}
               </select>
               {(submitted || tocado.region) && errores.region && (
                 <div className="invalid-feedback">{errores.region}</div>
               )}
             </div>
 
-            <div className="col-md-6">
+            <div className="col-md-4">
               <label className="form-label">Comuna</label>
               <select
-                ref={refs.comuna}
                 className={`form-select ${invalid("comuna")}`}
                 value={form.comuna}
                 onChange={(e) => set("comuna", e.target.value)}
-                onBlur={validarTodos}
-                disabled={!form.region}
+                disabled={!regionSel}
               >
-                <option value="">Seleccione comuna…</option>
-                {comunas
-                  .slice()
-                  .sort((a, b) => a.localeCompare(b, "es"))
-                  .map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
+                <option value="">
+                  {regionSel ? "Seleccione comuna..." : "Primero elija región"}
+                </option>
+                {comunasOpts.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
               </select>
               {(submitted || tocado.comuna) && errores.comuna && (
                 <div className="invalid-feedback">{errores.comuna}</div>
               )}
             </div>
 
-            <div className="col-12">
+            <div className="col-md-4">
               <label className="form-label">Dirección</label>
               <input
-                ref={refs.direccion}
                 className={`form-control ${invalid("direccion")}`}
                 value={form.direccion}
                 onChange={(e) => set("direccion", e.target.value)}
-                onBlur={validarTodos}
-                maxLength={300}
+                placeholder="Calle 123, depto, etc."
               />
               {(submitted || tocado.direccion) && errores.direccion && (
                 <div className="invalid-feedback">{errores.direccion}</div>
               )}
+            </div>
+
+            <div className="col-md-6">
+              <label className="form-label">Estado</label>
+              <select
+                className={`form-select ${invalid("estado")}`}
+                value={form.estado}
+                onChange={(e) => set("estado", e.target.value)}
+              >
+                <option value="ACTIVO">ACTIVO</option>
+                <option value="INACTIVO">INACTIVO</option>
+              </select>
+              {(submitted || tocado.estado) && errores.estado && (
+                <div className="invalid-feedback">{errores.estado}</div>
+              )}
+            </div>
+
+            <div className="col-md-6">
+              <label className="form-label">Fecha creación</label>
+              <input
+                type="date"
+                className="form-control"
+                value={form.fechaCreacion}
+                onChange={(e) => set("fechaCreacion", e.target.value)}
+              />
             </div>
           </div>
 
@@ -312,26 +287,7 @@ export default function CrearUsuario() {
             <button className="btn btn-primary" type="submit">
               Crear Usuario
             </button>
-            <button
-              className="btn btn-outline-dark"
-              type="reset"
-              onClick={() => {
-                setForm({
-                  run: "",
-                  nombre: "",
-                  apellidos: "",
-                  correo: "",
-                  fechaNacimiento: "",
-                  tipoUsuario: "",
-                  region: "",
-                  comuna: "",
-                  direccion: "",
-                });
-                setErrores({});
-                setTocado({});
-                setSubmitted(false);
-              }}
-            >
+            <button className="btn btn-outline-dark" type="button" onClick={limpiar}>
               Limpiar
             </button>
           </div>
