@@ -113,6 +113,7 @@ export default function ListaProductos() {
           <table className="table table-striped align-middle">
             <thead>
               <tr>
+                <th>Imagen</th>
                 <th>Nombre</th>
                 <th>Descripción</th>
                 <th>Precio</th>
@@ -130,6 +131,22 @@ export default function ListaProductos() {
                 const crit = Number(p.stockCritico ?? 0);
                 return (
                   <tr key={p.id}>
+                    <td>
+                      {p.imagen ? (
+                        <img
+                          src={p.imagen}
+                          alt={p.nombre || "Imagen"}
+                          style={{
+                            width: 64,
+                            height: 64,
+                            objectFit: "cover",
+                            borderRadius: 8,
+                          }}
+                        />
+                      ) : (
+                        <span className="text-muted">Sin imagen</span>
+                      )}
+                    </td>
                     <td>{p.nombre || "-"}</td>
                     <td>{p.descripcion || "-"}</td>
                     <td>${CLP.format(isFinite(precio) ? precio : 0)}</td>
@@ -156,7 +173,7 @@ export default function ListaProductos() {
               })}
               {filtrados.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="text-center text-muted py-4">
+                  <td colSpan={9} className="text-center text-muted py-4">
                     Sin resultados
                   </td>
                 </tr>
